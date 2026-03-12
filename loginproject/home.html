@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRAVITECH</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, sans-serif;
+  background:#f4f9f4;
+  color:#333;
+  line-height:1.6;
+}
+
+header{
+  background:linear-gradient(135deg,#6b90b0,#4c3eb8);
+  color:white;
+  padding:20px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+header h1{
+  font-size:1.8rem;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:bold;
+}
+
+/* HERO SECTION */
+.hero{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  height:90vh;
+  color:white;
+  overflow:hidden;
+}
+
+/* VIDEO BACKGROUND */
+.hero-video{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-1;
+}
+
+.hero h2{
+  font-size:2.5rem;
+  margin-bottom:20px;
+}
+
+.hero p{
+  font-size:1.2rem;
+  max-width:700px;
+  margin:0 auto 30px auto;
+}
+
+.btn{
+  background:#17a2a9;
+  color:#333;
+  padding:12px 25px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:background 0.3s;
+}
+
+.btn:hover{
+  background:#a31dc5;
+}
+
+.section{
+  padding:60px 20px;
+  text-align:center;
+}
+
+.section h3{
+  font-size:2rem;
+  margin-bottom:20px;
+  color:#3f60e5;
+}
+
+.section p{
+  max-width:800px;
+  margin:0 auto;
+  font-size:1.1rem;
+}
+
+footer{
+  background:#0b4b83;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+.nav-link{
+  color:#fff;
+  text-decoration:none;
+  font-size:16px;
+  margin-left:20px;
+  font-weight:500;
+  padding-bottom:5px;
+  border-bottom:2px solid transparent;
+  transition:border-bottom 0.3s ease;
+}
+
+.nav-link:hover{
+  border-bottom:2px solid #ffeb3b;
+}
+
+.nav-link.active{
+  border-bottom:2px solid #ffffff;
+}
+</style>
+</head>
+<link rel="icon" type="image/png" href="favicon-32x32.png">
+<body>
+
+<header>
+<h1><b>GRAVITECH</b></h1>
+<nav>
+<a href="home.html" class="nav-link active">Home</a>
+<a href="about.html" class="nav-link">About</a>
+<a href="front.html" class="nav-link">Features</a>
+<a href="feedback.html" class="nav-link">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+
+
+<video class="hero-video" autoplay muted loop playsinline>
+<source src="farm-bg.mp4" type="video/mp4">
+</video>
+
+</section>
+
+
+<footer>
+<p>&copy; <b>GRAVITECH</b>. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAVITECH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f9f4;
+            color: #2d3a2e;
+            line-height: 1.7;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: linear-gradient(135deg, #1a6b3a, #0d4a25);
+            color: white;
+            padding: 18px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        nav a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover { color: white; border-bottom-color: #a8d5b5; }
+        nav a.active { color: white; border-bottom-color: white; }
+
+        /* ── HERO SECTION ── */
+        .hero {
+            background: linear-gradient(135deg, #1a6b3a 0%, #0d4a25 60%, #1a3d20 100%);
+            color: white;
+            padding: 72px 20px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.8);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #a8d5b5;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 100px;
+            margin-bottom: 20px;
+        }
+
+        /* ── INTRO STRIP ── */
+        .intro-strip {
+            background: white;
+            border-bottom: 1px solid #e2ece3;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .intro-strip p {
+            max-width: 780px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            color: #4a5e4b;
+            line-height: 1.85;
+        }
+
+        /* ── SECTIONS ── */
+        .section {
+            padding: 64px 20px;
+            text-align: center;
+        }
+
+        .section:nth-child(even) { background: white; }
+        .section:nth-child(odd)  { background: #f4f9f4; }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #1a6b3a;
+            background: #e8f5ed;
+            padding: 4px 14px;
+            border-radius: 100px;
+            margin-bottom: 14px;
+        }
+
+        .section h3 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #1a3d20;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .section > p, .section > div > p {
+            max-width: 760px;
+            margin: 0 auto;
+            font-size: 1rem;
+            color: #4a5e4b;
+            font-weight: 300;
+            line-height: 1.85;
+        }
+
+        /* ── FEATURES GRID ── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            max-width: 960px;
+            margin: 36px auto 0;
+            text-align: left;
+        }
+
+        .feat-card {
+            background: #f4f9f4;
+            border: 1px solid #d4e8d8;
+            border-radius: 12px;
+            padding: 22px 24px;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .feat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(26, 107, 58, 0.1);
+        }
+
+        .feat-icon { font-size: 1.6rem; margin-bottom: 10px; display: block; }
+
+        .feat-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1a3d20;
+            margin-bottom: 6px;
+        }
+
+        .feat-desc {
+            font-size: 0.85rem;
+            color: #5a7060;
+            line-height: 1.65;
+            font-weight: 300;
+        }
+
+        /* ── HOW IT WORKS ── */
+        .steps {
+            max-width: 680px;
+            margin: 36px auto 0;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .step {
+            display: flex;
+            gap: 20px;
+            padding: 24px 0;
+            border-bottom: 1px solid #d4e8d8;
+            align-items: flex-start;
+        }
+
+        .step:last-child { border-bottom: none; }
+
+        .step-num {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            background: #1a6b3a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .step p {
+            font-size: 0.95rem;
+            color: #4a5e4b;
+            line-height: 1.7;
+            margin: 0 !important;
+            max-width: none !important;
+        }
+
+        /* ── BENEFITS LIST ── */
+        .benefits-list {
+            max-width: 680px;
+            margin: 28px auto 0;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: #4a5e4b;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .benefit-check {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            background: #e8f5ed;
+            color: #1a6b3a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 1px;
+        }
+
+        /* ── WHO CARDS ── */
+        .who-grid {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .who-card {
+            background: white;
+            border: 1px solid #d4e8d8;
+            border-radius: 10px;
+            padding: 16px 22px;
+            font-size: 0.9rem;
+            color: #1a3d20;
+            font-weight: 500;
+        }
+
+        /* ── VISION BLOCK ── */
+        .vision-block {
+            background: linear-gradient(135deg, #1a6b3a, #0d4a25);
+            border-radius: 16px;
+            padding: 48px 40px;
+            max-width: 720px;
+            margin: 28px auto 0;
+            color: white;
+            text-align: center;
+        }
+
+        .vision-block p {
+            color: rgba(255,255,255,0.85) !important;
+            max-width: none !important;
+            margin: 0 !important;
+            font-size: 1rem !important;
+            line-height: 1.85 !important;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #0d2e14;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 24px;
+            font-size: 0.85rem;
+        }
+
+        footer b { color: rgba(255,255,255,0.9); }
+
+        @media (max-width: 640px) {
+            header { padding: 16px 20px; flex-direction: column; gap: 12px; }
+            .hero h2 { font-size: 1.9rem; }
+            .features-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<link rel="icon" type="image/png" href="favicon-32x32.png">
+<body>
+
+    <header>
+        <h1>GRAVITECH</h1>
+        <nav>
+            <a href="home.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link active">About</a>
+            <a href="front.html" class="nav-link">Features</a>
+            <a href="feedback.html" class="nav-link">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-badge">🌱 Smart Farming Platform</div>
+        <h2>About This Platform</h2>
+        <p>
+            We transform complex agricultural data — soil conditions, weather patterns, climate information, and environmental factors — into simple, actionable recommendations that help you grow smarter.
+        </p>
+    </div>
+
+    <!-- INTRO -->
+    <div class="intro-strip">
+        <p>
+            This platform brings together soil quality analysis, UV index monitoring, weather forecasts, climate insights, crop suggestions, and disaster predictions — all in one place. With clear guidance and reliable predictions, it helps you make informed decisions, boost productivity, and stay prepared for changing conditions. <strong>Your digital assistant for smarter, more sustainable farming. 🌱🚜</strong>
+        </p>
+    </div>
+
+    <!-- MISSION -->
+    <section class="section">
+        <div class="section-label">01 · Mission</div>
+        <h3>Our Purpose</h3>
+        <p>
+            Our mission is to make modern agricultural knowledge accessible to everyone. By analyzing soil conditions, weather patterns, and climate data together, this platform helps farmers make confident decisions about what to grow and when — improving efficiency, reducing guesswork, and supporting sustainable productivity.
+        </p>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section">
+        <div class="section-label">02 · Key Features</div>
+        <h3>Everything You Need, In One Place</h3>
+        <div class="features-grid">
+            <div class="feat-card">
+                <span class="feat-icon">🌱</span>
+                <div class="feat-title">Crop Recommendations</div>
+                <p class="feat-desc">Smart crop suggestions based on your soil, local weather, and climate conditions.</p>
+            </div>
+            <div class="feat-card">
+                <span class="feat-icon">🌦️</span>
+                <div class="feat-title">Weather Forecasts</div>
+                <p class="feat-desc">Up-to-date forecasts to help you plan planting, irrigation, and harvest activities.</p>
+            </div>
+            <div class="feat-card">
+                <span class="feat-icon">☀️</span>
+                <div class="feat-title">UV Index Monitoring</div>
+                <p class="feat-desc">Real-time UV awareness to protect crops and farmers from harmful radiation.</p>
+            </div>
+            <div class="feat-card">
+                <span class="feat-icon">🧪</span>
+                <div class="feat-title">Soil Quality Analysis</div>
+                <p class="feat-desc">Understand your land's nutrient levels, moisture, and crop suitability.</p>
+            </div>
+            <div class="feat-card">
+                <span class="feat-icon">🌍</span>
+                <div class="feat-title">Climate Data Insights</div>
+                <p class="feat-desc">Long-term climate trends for strategic, season-aware agricultural planning.</p>
+            </div>
+            <div class="feat-card">
+                <span class="feat-icon">⚠️</span>
+                <div class="feat-title">Disaster Prediction</div>
+                <p class="feat-desc">Early warnings for floods, droughts, and other environmental risks.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section">
+        <div class="section-label">03 · How It Works</div>
+        <h3>Simple Steps, Powerful Insights</h3>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <p><strong>Select your location</strong> on the interactive map to begin a location-specific analysis.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <p>The platform <strong>collects environmental data</strong> — soil quality, live weather, UV levels, elevation, and climate metrics — from trusted sources.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <p>All factors are <strong>analyzed together</strong>, weighing each variable to generate reliable crop suitability scores and risk assessments.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <p>Results are presented as <strong>clear, readable insights</strong> — crop rankings, soil health scores, weather alerts, and more.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="section">
+        <div class="section-label">04 · Benefits</div>
+        <h3>How It Helps Farmers</h3>
+        <div class="benefits-list">
+            <div class="benefit-item">
+                <div class="benefit-check">✓</div>
+                Clear crop suggestions tailored to your exact land and climate conditions
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">✓</div>
+                Access to six types of farming data in one unified, easy-to-use platform
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">✓</div>
+                Real-time preparation for weather changes and environmental risks
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-check">✓</div>
+                Better seasonal planning and smarter crop decision-making
+            </div>
+        </div>
+    </section>
+
+    <!-- WHO -->
+    <section class="section">
+        <div class="section-label">05 · Who It's For</div>
+        <h3>Built for Everyone in Agriculture</h3>
+        <div class="who-grid">
+            <div class="who-card">🧑‍🌾 Farmers</div>
+            <div class="who-card">📚 Agricultural Students</div>
+            <div class="who-card">🔬 Researchers</div>
+            <div class="who-card">🌿 Environmental Enthusiasts</div>
+        </div>
+    </section>
+
+    <!-- TECHNOLOGY -->
+    <section class="section">
+        <div class="section-label">06 · Technology</div>
+        <h3>Data That Works Together</h3>
+        <p>
+            This platform integrates diverse environmental datasets — soil composition, weather forecasts, UV levels, and climate trends — into a single, unified analysis engine. By processing and simplifying this data, it converts complex information into clear, practical insights that anyone can act on.
+        </p>
+    </section>
+
+    <!-- VISION -->
+    <section class="section">
+        <div class="section-label">07 · Future Vision</div>
+        <h3>Where We're Headed</h3>
+        <div class="vision-block">
+            <p>
+                We're committed to continuously expanding our data integrations and improving prediction accuracy. Future development will focus on delivering even more reliable, hyper-local insights — helping farmers everywhere adapt to environmental challenges, plan more effectively, and grow with greater confidence.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; <b>GRAVITECH</b>. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

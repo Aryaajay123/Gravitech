@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRAVITECH - Sign Up</title>
+
+<style>
+
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:Arial;
+}
+
+body{
+background-image:url('earth.jpg');
+background-size:cover;
+background-position:fixed;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:50px;
+}
+
+.box{
+width:200px;
+height:200px;
+position:relative;
+}
+
+.box::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+border-radius:20px;
+filter:drop-shadow(0 15px 50px #000);
+animation:rotate 4s linear infinite;
+background:conic-gradient(#00f2fe,#4facfe,#00f2fe);
+}
+
+.box::after{
+content:"";
+position:absolute;
+inset:4px;
+background:#2d2d39;
+border-radius:15px;
+border:8px solid #25252b;
+}
+
+.box img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:12px;
+position:relative;
+z-index:2;
+}
+
+@keyframes rotate{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+.container{
+width:400px;
+background:#2d2d39;
+padding:40px;
+border-radius:10px;
+color:white;
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-bottom:12px;
+border:none;
+border-radius:5px;
+background:#444;
+color:white;
+}
+
+input:focus{
+outline:none;
+border:2px solid #4facfe;
+}
+
+button{
+width:100%;
+padding:10px;
+border:none;
+background:#4facfe;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#00f2fe;
+}
+
+.msg{
+text-align:center;
+margin-top:10px;
+}
+
+.link{
+text-align:center;
+margin-top:15px;
+}
+
+.link a{
+color:#4facfe;
+text-decoration:none;
+}
+
+
+
+
+
+</style>
+</head>
+<link rel="icon" type="image/png" href="favicon-32x32.png">
+<body>
+    
+<div class="box">
+    <img src="logo.jpeg" alt="logo">
+</div>
+
+ <div class="container">
+
+<h2>Sign Up</h2>
+
+<form id="signupForm">
+
+<input type="email" id="email" placeholder="Email" required>
+
+<input type="password" id="password" placeholder="Password" required>
+
+<button type="submit">Create Account</button>
+
+</form>
+
+<p id="msg" class="msg"></p>
+
+<p style="text-align:center;margin-top:15px;">
+Already registered? <a href="login.html">Login</a>
+</p>
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCJOhiDdVf7He3diGy-34eSAO0UrjOeOeM",
+  authDomain: "gravitech-4b034.firebaseapp.com",
+  projectId: "gravitech-4b034",
+  storageBucket: "gravitech-4b034.appspot.com",
+  messagingSenderId: "886777533104",
+  appId: "1:886777533104:web:9676e621da5d896c71e175"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const form = document.getElementById("signupForm");
+const msg = document.getElementById("msg");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  if(password.length < 6){
+    msg.style.color = "red";
+    msg.textContent = "Password must be at least 6 characters.";
+    return;
+  }
+
+  try {
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    const user = userCredential.user;
+
+    await addDoc(collection(db, "users"), {
+      uid: user.uid,
+      email: email,
+      createdAt: new Date()
+    });
+
+    msg.style.color = "lime";
+    msg.textContent = "Registration successful!";
+    form.reset();
+
+    setTimeout(() => {
+      window.location.href = "login.html";
+    }, 1500);
+
+  } catch (error) {
+    msg.style.color = "red";
+    if(error.code === "auth/email-already-in-use"){
+      msg.textContent = "Email already registered! Please login.";
+    } else {
+      msg.textContent = "Error: " + error.message;
+    }
+  }
+});
+</script>
+</body>
+</html>
